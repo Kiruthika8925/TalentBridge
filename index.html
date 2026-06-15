@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TalentBridge — AI-Powered Student Skill Exchange Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#0f1724; --card: rgba(255,255,255,0.06); --glass: rgba(255,255,255,0.06);
+      --accent1:#5b6eff; --accent2:#8a5cff; --accent3:#3ddc97; --muted:rgba(255,255,255,0.7);
+      --glass-border: rgba(255,255,255,0.08);
+    }
+    [data-theme="light"]{
+      --bg:linear-gradient(135deg,#eef2ff,#fdf8ff);
+      --card: rgba(255,255,255,0.7); --glass: rgba(255,255,255,0.5);
+      --glass-border: rgba(0,0,0,0.06); --muted:#233;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background: radial-gradient(1000px 600px at 10% 10%, rgba(90,60,255,0.12), transparent), radial-gradient(800px 500px at 90% 90%, rgba(60,180,255,0.06), transparent), var(--bg); color:var(--muted); -webkit-font-smoothing:antialiased; transition:background .4s,color .3s}
+    .container{max-width:1200px;margin:0 auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;box-shadow:0 6px 18px rgba(90,60,255,0.16)}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:10px;background:transparent;border:1px solid var(--glass-border);color:var(--muted);cursor:pointer;backdrop-filter: blur(8px);}
+    .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;border:none;box-shadow:0 8px 30px rgba(90,60,255,0.14)}
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:30px;align-items:center;padding:40px 0}
+    .hero h1{font-size:34px;margin:0 0 10px;color:#fff}
+    .hero p{margin:0 0 18px;color:rgba(255,255,255,0.8)}
+    .card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(2,6,23,0.4)}
+    .glass-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .illustration{width:100%;height:360px;border-radius:12px;background:linear-gradient(135deg,rgba(91,110,255,0.18),rgba(138,92,255,0.12));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .illustration svg{width:90%;height:90%;opacity:0.95}
+    /* layout sections */
+    main{padding-bottom:80px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .marketplace{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .skill{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;flex-direction:column;gap:8px}
+    .skill h4{margin:0;color:#fff}
+    .profile-row{display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#fff3,#fff2);display:flex;align-items:center;justify-content:center;color:#111;font-weight:700}
+    form .row{display:flex;gap:10px}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:var(--muted)}
+    textarea{min-height:80px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{padding:6px 8px;background:rgba(255,255,255,0.03);border-radius:8px;font-size:13px}
+    /* chat */
+    .chat{display:flex;gap:12px}
+    .contacts{width:220px}
+    .contact{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;cursor:pointer}
+    .bubble{padding:10px 12px;border-radius:12px;max-width:70%;margin:6px 0}
+    .bubble.me{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;margin-left:auto}
+    .bubble.them{background:rgba(255,255,255,0.06);color:var(--muted)}
+    /* badges & stats */
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;gap:8px;align-items:center}
+    .stats{display:flex;gap:12px}
+    .stat{flex:1;padding:16px;border-radius:12px;text-align:center}
+    .carousel{position:relative;overflow:hidden}
+    .slides{display:flex;transition:transform .5s}
+    .testimonial{min-width:100%;padding:18px}
+    /* leaderboard */
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.04)}
+    /* responsive */
+    @media(max-width:980px){.hero{grid-template-columns:1fr;}.marketplace{grid-template-columns:1fr}.contacts{display:none}.grid-3{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.grid-3{grid-template-columns:1fr}.illustration{height:220px}}
+    /* small helpers */
+    .muted{color:rgba(255,255,255,0.65)}
+    .flex{display:flex;align-items:center}
+    .center{text-align:center}
+    .searchbar{display:flex;gap:8px}
+    .toast{position:fixed;right:20px;bottom:20px;background:rgba(20,30,40,0.9);color:white;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .loader{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.4),transparent);display:flex;align-items:center;justify-content:center;z-index:9999}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div style="text-align:center;color:white">
+      <div style="font-size:34px;font-weight:800;">TalentBridge</div>
+      <div style="margin-top:12px;">Loading platform… <span id="load-percent">0%</span></div>
+    </div>
+  </div>
+
+  <div class="container" id="app" hidden>
+    <header>
+      <div class="logo">
+        <div class="mark">TB</div>
+        <div>
+          <div style="font-weight:800;color:#fff">TalentBridge</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6)">AI-Powered Student Skill Exchange</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#market">Marketplace</a>
+        <a href="#match">Match</a>
+        <a href="#chat">Chat</a>
+        <a href="#badges">Achievements</a>
+        <a href="#events">Events</a>
+        <div class="cta">
+          <button class="btn" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+          <button class="btn primary" id="joinNow">Join Now</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Learn Skills. Share Knowledge. Grow Together.</h1>
+          <p>Peer-to-peer learning platform for students — teach a skill, learn from others, and build meaningful collaborations.</p>
+          <div style="display:flex;gap:10px;margin-bottom:18px">
+            <button class="btn primary" id="joinScroll">Join Now</button>
+            <button class="btn" id="exploreScroll">Explore Skills</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:14px;color:rgba(255,255,255,0.8)">New around here?</div>
+                <div style="font-weight:700;font-size:16px">Create your student profile and get matched</div>
+              </div>
+              <div class="profile-row">
+                <div class="avatar" id="miniAvatar">SB</div>
+                <div style="text-align:right">
+                  <div id="miniName" style="font-weight:700;color:#fff">Sample Student</div>
+                  <div style="font-size:12px;color:rgba(255,255,255,0.6)" id="miniMeta">Computer Science • 3rd Year</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+            <div class="tag">Programming</div>
+            <div class="tag">UI/UX</div>
+            <div class="tag">AI & Data</div>
+            <div class="tag">Public Speaking</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="illustration card">
+            <!-- Simple SVG illustration -->
+            <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#5b6eff" stop-opacity="0.9"/><stop offset="1" stop-color="#8a5cff" stop-opacity="0.9"/></linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round">
+                <path d="M80 320c40-80 120-120 200-120s160 40 200 120" opacity="0.2"/>
+              </g>
+              <g>
+                <circle cx="140" cy="200" r="44" fill="#fff" opacity="0.06" />
+                <rect x="260" y="110" width="180" height="120" rx="18" fill="#fff" opacity="0.04" />
+                <g transform="translate(120,60)">
+                  <circle cx="220" cy="190" r="24" fill="#fff" opacity="0.08"/>
+                </g>
+              </g>
+              <g transform="translate(40,20)">
+                <g fill="#fff" opacity="0.9">
+                  <circle cx="64" cy="64" r="24"/>
+                </g>
+                <g transform="translate(160,40)" opacity="0.95">
+                  <rect x="0" y="0" width="110" height="70" rx="10" fill="url(#g1)"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="join" class="card" style="margin-top:18px">
+        <h3>Create Student Profile</h3>
+        <form id="profileForm">
+          <div class="row" style="margin-bottom:10px">
+            <input id="name" placeholder="Full name" required>
+            <input id="college" placeholder="College/University" required>
+          </div>
+          <div class="row" style="margin-bottom:10px">
+            <input id="department" placeholder="Department" required>
+            <select id="year">
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3" selected>3rd Year</option>
+              <option value="4">4th Year</option>
+              <option value="PG">PG</option>
+            </select>
+          </div>
+          <div class="row" style="margin-bottom:10px">
+            <input id="email" type="email" placeholder="Email" required>
+            <input id="photo" type="file" accept="image/*">
+          </div>
+          <div style="margin-bottom:10px">
+            <textarea id="bio" placeholder="Short bio about you"></textarea>
+          </div>
+          <div style="margin-bottom:10px">
+            <label class="muted">Skills Offered (comma separated)</label>
+            <input id="skillsOffered" placeholder="e.g., JavaScript, React, UX Design">
+          </div>
+          <div style="margin-bottom:10px">
+            <label class="muted">Skills Wanted (comma separated)</label>
+            <input id="skillsWanted" placeholder="e.g., Python, ML, Public Speaking">
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn primary" type="submit">Save Profile</button>
+            <button class="btn" type="button" id="clearProfiles">Clear Profiles</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="market" style="margin-top:18px">
+        <div class="marketplace">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <h3 class="muted">Skill Marketplace</h3>
+              <div class="searchbar">
+                <input id="skillSearch" placeholder="Search skills...">
+                <select id="skillFilter">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+            </div>
+            <div class="skill-grid" id="skillsList"></div>
+          </div>
+
+          <div class="card">
+            <h4>Top Categories</h4>
+            <div class="tags" id="categoryTags"></div>
+            <hr>
+            <h4>Skill Requests Feed</h4>
+            <div id="requestsFeed" style="max-height:300px;overflow:auto"></div>
+            <hr>
+            <h4>Post a Request</h4>
+            <div>
+              <select id="reqSkill"></select>
+              <input id="reqGoals" placeholder="Your learning goals">
+              <input id="reqSchedule" placeholder="Preferred schedule">
+              <button class="btn primary" id="postRequest">Submit Request</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="match" style="margin-top:18px">
+        <div class="card">
+          <h3>AI Skill Matching</h3>
+          <p class="muted">Find suggested learning partners based on skills offered and wanted.</p>
+          <div style="display:flex;gap:12px;margin-top:12px">
+            <select id="matchProfile"></select>
+            <button class="btn" id="runMatch">Find Matches</button>
+          </div>
+          <div id="matchResults" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div>
+        </div>
+      </section>
+
+      <section id="chat" style="margin-top:18px">
+        <div class="card chat">
+          <div class="contacts card" style="padding:10px">
+            <h4 class="muted">Contacts</h4>
+            <div id="contactsList"></div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <div class="card" id="chatWindow" style="flex:1;overflow:auto;padding:12px"></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="chatInput" placeholder="Type a message...">
+              <button class="btn primary" id="sendMsg">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="badges" style="margin-top:18px">
+        <div class="card">
+          <h3>Achievements & Leaderboard</h3>
+          <div style="display:flex;gap:12px;margin-top:12px">
+            <div style="flex:1">
+              <h4>Achievements</h4>
+              <div class="badges" id="badgesList"></div>
+            </div>
+            <div style="flex:1">
+              <h4>Leaderboard</h4>
+              <table>
+                <thead><tr><th>Student</th><th>Skills Taught</th><th>Sessions</th><th>Badges</th></tr></thead>
+                <tbody id="leaderboardBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stats" style="margin-top:18px">
+        <div class="card stats">
+          <div class="stat"><div style="font-size:20px" id="cntStudents">0</div><div class="muted">Total Students</div></div>
+          <div class="stat"><div style="font-size:20px" id="cntSkills">0</div><div class="muted">Skills Available</div></div>
+          <div class="stat"><div style="font-size:20px" id="cntMatches">0</div><div class="muted">Successful Matches</div></div>
+          <div class="stat"><div style="font-size:20px" id="cntSessions">0</div><div class="muted">Learning Sessions</div></div>
+          <div class="stat"><div style="font-size:20px" id="cntMentors">0</div><div class="muted">Active Mentors</div></div>
+        </div>
+      </section>
+
+      <section id="stories" style="margin-top:18px">
+        <div class="card carousel">
+          <h3>Success Stories</h3>
+          <div class="slides" id="slides" style="height:160px"></div>
+          <div style="display:flex;gap:8px;margin-top:12px;justify-content:center">
+            <button class="btn" id="prevTest">Prev</button>
+            <button class="btn" id="nextTest">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="events" style="margin-top:18px">
+        <div class="card">
+          <h3>Community Events</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px" id="eventsList"></div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:18px">
+        <div class="card">
+          <h3>Contact & Support</h3>
+          <div style="display:grid;grid-template-columns:1fr 340px;gap:12px">
+            <div>
+              <form id="contactForm">
+                <input id="contactName" placeholder="Your name" required>
+                <input id="contactEmail" placeholder="Email" required>
+                <textarea id="contactMsg" placeholder="How can we help?"></textarea>
+                <button class="btn primary" type="submit">Send Message</button>
+              </form>
+            </div>
+            <div>
+              <h4>FAQ</h4>
+              <div>
+                <button class="btn" data-qa="faq">How do I create a profile?</button>
+                <div class="muted" style="padding:8px">Go to Create Profile and fill the form then Save.</div>
+                <button class="btn" data-qa="faq">How are matches calculated?</button>
+                <div class="muted" style="padding:8px">Based on overlap between skills offered and wanted — the platform simulates an AI match.</div>
+              </div>
+              <hr>
+              <div>
+                <div class="muted">Support: support@talentbridge.example</div>
+                <div style="margin-top:8px"><a href="#">Twitter</a> • <a href="#">LinkedIn</a> • <a href="#">GitHub</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer style="margin-top:18px" class="card center">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <strong>About</strong><div class="muted">TalentBridge — connecting students to learn from each other.</div>
+          </div>
+          <div style="display:flex;gap:12px">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script>
+    // Minimal helper functions
+    const db = {
+      profiles: JSON.parse(localStorage.getItem('tb_profiles')||'[]'),
+      requests: JSON.parse(localStorage.getItem('tb_requests')||'[]'),
+      events: JSON.parse(localStorage.getItem('tb_events')||'[]'),
+      matches: JSON.parse(localStorage.getItem('tb_matches')||'[]')
+    };
+
+    function saveDB(){
+      localStorage.setItem('tb_profiles', JSON.stringify(db.profiles));
+      localStorage.setItem('tb_requests', JSON.stringify(db.requests));
+      localStorage.setItem('tb_events', JSON.stringify(db.events));
+      localStorage.setItem('tb_matches', JSON.stringify(db.matches));
+    }
+
+    function showToast(msg,timeout=3000){
+      const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+      setTimeout(()=>t.remove(),timeout);
+    }
+
+    function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+    // Sample data generation
+    function generateSampleData(){
+      if(db.profiles.length>0) return;
+      const sampleNames=['Aisha Khan','Ravi Patel','Sana Lee','Miguel Torres','Lina Gomez','Ishan Rao','Priya Sharma','Liam Nguyen','Zoe Martin','Noah Brown'];
+      const skills=['Programming','Web Development','AI & Data Science','UI/UX Design','Graphic Design','Communication Skills','Public Speaking','Video Editing','Digital Marketing','Resume Building'];
+      for(let i=0;i<10;i++){
+        const offered=[skills[randomInt(0,skills.length-1)],skills[randomInt(0,skills.length-1)]];
+        const wanted=[skills[randomInt(0,skills.length-1)]];
+        const p={id:Date.now()+i,name:sampleNames[i],college:'Global University',department:'Engineering',year:randomInt(1,4),email:sampleNames[i].toLowerCase().split(' ').join('.')+'@example.edu',bio:'Enthusiastic learner and mentor',photo:'',offered:unique(offered),wanted:unique(wanted),taught:randomInt(0,10),sessions:randomInt(0,20),badges:randomBadges()};
+        db.profiles.push(p);
+      }
+      // sample events
+      db.events=[
+        {id:1,title:'Intro to AI Bootcamp',date:'2026-07-05',desc:'Hands-on AI workshop'},
+        {id:2,title:'UI Design Challenge',date:'2026-07-12',desc:'Creative UI workshop'},
+        {id:3,title:'Resume Building Session',date:'2026-07-19',desc:'Improve your CV'}
+      ];
+      saveDB();
+    }
+
+    function unique(arr){return Array.from(new Set(arr.filter(Boolean)).values())}
+    function randomBadges(){const pool=['First Mentor','First Learner','Knowledge Sharer','Skill Master','Community Helper','Top Contributor'];return [pool[randomInt(0,pool.length-1)]]}
+
+    // Render functions
+    function renderProfiles(){
+      const sel=document.getElementById('matchProfile'); if(!sel) return;
+      sel.innerHTML='';
+      db.profiles.forEach(p=>{const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.name;sel.appendChild(opt)});
+      // small summary
+      const miniName=document.getElementById('miniName'); if(miniName && db.profiles[0]) miniName.textContent=db.profiles[0].name;
+    }
+
+    function renderSkills(){
+      const skillsList=document.getElementById('skillsList');skillsList.innerHTML='';
+      const categories=['Programming','Web Development','AI & Data Science','UI/UX Design','Graphic Design','Communication Skills','Public Speaking','Video Editing','Digital Marketing','Resume Building'];
+      const counts={};db.profiles.forEach(p=>p.offered.forEach(s=>counts[s]=(counts[s]||0)+1));
+      categories.forEach(cat=>{
+        const card=document.createElement('div');card.className='skill card';
+        card.innerHTML=`<h4>${cat}</h4><div class="muted">${counts[cat]||randomInt(1,10)} students teaching</div><div style="margin-top:auto;text-align:right"><button class="btn" onclick="showLearn('${cat.replace("'","\\'")}')">Learn More</button></div>`;
+        skillsList.appendChild(card);
+        // populate filter/options
+        const opt=document.createElement('option');opt.value=cat;opt.textContent=cat;document.getElementById('skillFilter').appendChild(opt);
+        const opt2=document.createElement('option');opt2.value=cat;opt2.textContent=cat;document.getElementById('reqSkill').appendChild(opt2);
+      });
+      // tags
+      const tags=document.getElementById('categoryTags');tags.innerHTML='';categories.forEach(c=>{const d=document.createElement('div');d.className='tag';d.textContent=c;tags.appendChild(d)});
+    }
+
+    window.showLearn=(skill)=>{showToast('Explore courses and mentors for '+skill)};
+
+    function renderRequests(){
+      const feed=document.getElementById('requestsFeed');feed.innerHTML='';
+      db.requests.slice().reverse().forEach(r=>{
+        const d=document.createElement('div');d.className='card';d.style.marginBottom='8px';d.innerHTML=`<strong>${r.name}</strong> wants <em>${r.skill}</em><div class="muted">Goals: ${r.goals} • ${r.schedule}</div>`;feed.appendChild(d);
+      });
+    }
+
+    function renderContacts(){
+      const list=document.getElementById('contactsList');list.innerHTML='';
+      db.profiles.slice(0,8).forEach(p=>{
+        const d=document.createElement('div');d.className='contact';d.innerHTML=`<div style="width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#5b6eff,#8a5cff);color:white;display:flex;align-items:center;justify-content:center">${p.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div><div><div style="font-weight:700">${p.name}</div><div class="muted" style="font-size:12px">${p.offered.join(', ')}</div></div>`;
+        d.onclick=()=>openChatWith(p);list.appendChild(d);
+      });
+    }
+
+    let activeChat=null;
+    function openChatWith(p){activeChat=p;document.getElementById('chatWindow').innerHTML=`<div class="muted">Chatting with ${p.name}</div>`;renderChatHistory(p)}
+
+    function renderChatHistory(p){const w=document.getElementById('chatWindow');w.innerHTML='';const demo=[`Hi, I'm ${p.name}. How can I help?`,`Happy to mentor you on ${p.offered[0]}.`,`Let's schedule a session!`];demo.forEach((m,i)=>{const b=document.createElement('div');b.className='bubble them';b.textContent=m;w.appendChild(b)});w.scrollTop=w.scrollHeight}
+
+    function sendMessage(){const txt=document.getElementById('chatInput');if(!txt.value||!activeChat){showToast('Select a contact and type a message');return}const w=document.getElementById('chatWindow');const b=document.createElement('div');b.className='bubble me';b.textContent=txt.value;w.appendChild(b);txt.value='';w.scrollTop=w.scrollHeight;setTimeout(()=>{const r=document.createElement('div');r.className='bubble them';r.textContent=autoReply();w.appendChild(r);w.scrollTop=w.scrollHeight},800)}
+
+    function autoReply(){const replies=['Sounds great!','Happy to help.','Can we meet Monday?','Sure — let\'s collaborate!','I\'ll share resources soon.'];return replies[randomInt(0,replies.length-1)]}
+
+    function awardBadges(){
+      db.profiles.forEach(p=>{
+        if(p.taught>0 && !p.badges.includes('First Mentor')) p.badges.push('First Mentor');
+        if(p.sessions>0 && !p.badges.includes('First Learner')) p.badges.push('First Learner');
+      });
+    }
+
+    function renderBadges(){const el=document.getElementById('badgesList');el.innerHTML='';const pool=['First Mentor','First Learner','Knowledge Sharer','Skill Master','Community Helper','Top Contributor'];pool.forEach(b=>{const d=document.createElement('div');d.className='badge';d.innerHTML=`<i class="fa-solid fa-certificate" style="color:var(--accent2)"></i><div><strong>${b}</strong><div class="muted">Earned by ${db.profiles.filter(p=>p.badges.includes(b)).length}</div></div>`;el.appendChild(d)})}
+
+    function renderLeaderboard(){const tbody=document.getElementById('leaderboardBody');tbody.innerHTML='';const sorted=db.profiles.slice().sort((a,b)=> (b.taught+b.sessions) - (a.taught+a.sessions));sorted.slice(0,8).forEach(p=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${p.name}</td><td>${p.taught}</td><td>${p.sessions}</td><td>${p.badges.length}</td>`;tbody.appendChild(tr)})}
+
+    // Matching algorithm (simple similarity)
+    function matchForProfile(id){const p=db.profiles.find(x=>x.id==id); if(!p) return [];const results=[];db.profiles.forEach(other=>{if(other.id==p.id) return;const offered=other.offered;const wanted=other.wanted;const common1 = intersection(p.wanted, offered).length;const common2 = intersection(p.offered, wanted).length;const score=Math.round((common1+common2)/Math.max(1, new Set([...p.offered,...p.wanted,...offered,...wanted]).size)*100);results.push({profile:other,score,common1,common2})});results.sort((a,b)=>b.score-a.score);return results}
+
+    function intersection(a,b){return a.filter(x=>b.includes(x))}
+
+    function renderMatches(results){const root=document.getElementById('matchResults');root.innerHTML='';results.slice(0,6).forEach(r=>{const card=document.createElement('div');card.className='card';card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><strong>${r.profile.name}</strong><div class="muted">${r.profile.offered.join(', ')}</div></div><div style="text-align:right"><div style="font-weight:800;font-size:20px">${r.score}%</div><div class="muted">compatibility</div></div></div><div style="margin-top:8px;text-align:right"><button class="btn" onclick='connectPartner(${r.profile.id})'>Connect</button></div>`;root.appendChild(card)});
+    }
+
+    window.connectPartner=(id)=>{const p=db.profiles.find(x=>x.id==id);if(!p) return;showToast('Connection request sent to '+p.name);}
+
+    // Skill requests
+    function postRequest(){const skill=document.getElementById('reqSkill').value;const goals=document.getElementById('reqGoals').value;const schedule=document.getElementById('reqSchedule').value;const name='You';if(!skill){showToast('Select a skill');return}db.requests.push({id:Date.now(),name,skill,goals,schedule});saveDB();renderRequests();showToast('Request posted')}
+
+    // counters
+    function animateCount(id,val){const el=document.getElementById(id);let cur=0;const step=Math.max(1,Math.floor(val/40));const t=setInterval(()=>{cur+=step;if(cur>=val){el.textContent=val;clearInterval(t)}else el.textContent=cur},20)}
+
+    function renderStats(){animateCount('cntStudents',db.profiles.length);const skills=new Set();db.profiles.forEach(p=>p.offered.forEach(s=>skills.add(s)));animateCount('cntSkills',skills.size);animateCount('cntMatches',db.matches.length);animateCount('cntSessions',db.profiles.reduce((a,b)=>a+b.sessions,0));animateCount('cntMentors',db.profiles.filter(p=>p.taught>0).length)}
+
+    // testimonials
+    function renderStories(){const slides=document.getElementById('slides');slides.innerHTML='';const stories=[{name:'Aisha',skill:'Web Dev',text:'Learnt React and built my portfolio!'},{name:'Ravi',skill:'AI',text:'Great mentor sessions helped me with projects.'},{name:'Sana',skill:'UI/UX',text:'Improved my design skills greatly.'}];stories.forEach(s=>{const d=document.createElement('div');d.className='testimonial card';d.innerHTML=`<strong>${s.name}</strong><div class="muted">Learned: ${s.skill}</div><p>${s.text}</p>`;slides.appendChild(d)});let idx=0;window.nextTest=()=>{idx=(idx+1)%stories.length;slides.style.transform=`translateX(-${idx*100}%)`} ;window.prevTest=()=>{idx=(idx-1+stories.length)%stories.length;slides.style.transform=`translateX(-${idx*100}%)`} }
+
+    // events
+    function renderEvents(){const root=document.getElementById('eventsList');root.innerHTML='';db.events.forEach(e=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<strong>${e.title}</strong><div class="muted">${e.date}</div><div>${e.desc}</div><div style="text-align:right;margin-top:8px"><button class="btn primary">Register</button></div>`;root.appendChild(d)})}
+
+    // utilities
+    function bindUI(){
+      document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();const p={id:Date.now(),name:document.getElementById('name').value,college:document.getElementById('college').value,department:document.getElementById('department').value,year:document.getElementById('year').value,email:document.getElementById('email').value,bio:document.getElementById('bio').value,photo:'',offered:unique(document.getElementById('skillsOffered').value.split(',').map(s=>s.trim())),wanted:unique(document.getElementById('skillsWanted').value.split(',').map(s=>s.trim())),taught:0,sessions:0,badges:[]};
+        const file=document.getElementById('photo').files[0];if(file){const fr=new FileReader();fr.onload=()=>{p.photo=fr.result;db.profiles.push(p);saveDB();afterProfileSave(p);};fr.readAsDataURL(file);} else {db.profiles.push(p);saveDB();afterProfileSave(p);} });
+      document.getElementById('clearProfiles').onclick=()=>{if(confirm('Clear all profiles?')){db.profiles=[];saveDB();location.reload()}};
+      document.getElementById('skillSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.skill').forEach(s=>{s.style.display=s.textContent.toLowerCase().includes(q)?'block':'none'})});
+      document.getElementById('skillFilter').addEventListener('change',e=>{const v=e.target.value;document.querySelectorAll('.skill').forEach(s=>{s.style.display=v=='all' || s.querySelector('h4').textContent==v?'block':'none'})});
+      document.getElementById('postRequest').onclick=postRequest;
+      document.getElementById('runMatch').onclick=()=>{const prof=document.getElementById('matchProfile').value;const res=matchForProfile(prof);renderMatches(res)};
+      document.getElementById('sendMsg').onclick=sendMessage;document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
+      document.getElementById('joinNow').onclick=()=>{document.getElementById('join').scrollIntoView({behavior:'smooth'})};
+      document.getElementById('joinScroll').onclick=()=>{document.getElementById('join').scrollIntoView({behavior:'smooth'})};
+      document.getElementById('exploreScroll').onclick=()=>{document.getElementById('market').scrollIntoView({behavior:'smooth'})};
+      document.getElementById('themeToggle').onclick=toggleTheme;
+      document.getElementById('prevTest').onclick=()=>window.prevTest();document.getElementById('nextTest').onclick=()=>window.nextTest();
+      document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();showToast('Message sent — we will respond via email.');document.getElementById('contactForm').reset()});
+    }
+
+    function afterProfileSave(p){showToast('Profile saved: '+p.name);renderAll();document.getElementById('profileForm').reset();}
+
+    function renderAll(){renderProfiles();renderSkills();renderRequests();renderContacts();awardBadges();renderBadges();renderLeaderboard();renderStats();renderStories();renderEvents();}
+
+    // theme
+    function toggleTheme(){const cur=document.documentElement.getAttribute('data-theme');const next=cur==='light'?null:'light';if(next)document.documentElement.setAttribute('data-theme',next);else document.documentElement.removeAttribute('data-theme');localStorage.setItem('tb_theme',next||'dark')}
+    function applySavedTheme(){const t=localStorage.getItem('tb_theme');if(t==='light')document.documentElement.setAttribute('data-theme','light')}
+
+    // loading simulation
+    document.addEventListener('DOMContentLoaded',()=>{
+      generateSampleData();applySavedTheme();bindUI();let pct=0;const int=setInterval(()=>{pct+=randomInt(6,16);if(pct>=100)pct=100;document.getElementById('load-percent').textContent=pct+'%';if(pct===100){clearInterval(int);document.getElementById('loader').classList.add('hidden');document.getElementById('app').hidden=false;renderAll()}},200);
+    });
+
+  </script>
+</body>
+</html>
